@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dokunma duyusu</title>
+<meta name="claude:search" content="Dokunma duyusunu herkesin anlayacağı dilde anlatan Türkçe bir bilim sitesi. Ziyaretçi, sinyalin parmaktan beyne yolculuğunu izler, derideki algılayıcıları inceler, refleks oyununu oynar ve evde deney yapar. Kum, deniz kabuğu ve deniz yeşili renklerinde, çizimli tek sayfa.">
+<meta name="description" content="Derimiz dokunuşu nasıl algılar, beynimiz onu nasıl anlar? Çizimler, bir oyun ve evde yapılacak bir deneyle dokunma duyusu.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Merriweather:wght@700;900&family=Source+Sans+3:wght@400;600;700&display=swap">
+<style>
+:root{--sand:#efcb98;--sand2:#e2b174;--shell:#fff8ec;--ink:#40210f;--sea:#0f4a4c;--sea2:#0a3739;--coral:#d9481f;--foam:#d8efe6}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:68px}
+body{margin:0;color-scheme:light;background:var(--shell);color:var(--ink);font:17px/1.6 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Merriweather,Georgia,serif;line-height:1.2;margin:0;text-wrap:balance}
+h1{font-size:clamp(34px,5.4vw,56px);font-weight:900;line-height:1.1}
+h2{font-size:clamp(27px,3.6vw,40px);font-weight:900}
+h3{font-size:20px}
+p{margin:0;max-width:66ch}
+a{color:inherit}
+.band{padding:clamp(44px,6vw,84px) max(5vw,18px)}
+.in{max-width:1160px;margin:auto}
+.lead{font-size:19px;margin-top:14px}
+.src{font-size:14px;opacity:.85}
+nav{padding:0 max(calc(5vw - 11px),7px);position:sticky;top:0;z-index:5;background:var(--ink);color:#fff}
+nav div{display:flex;gap:4px;overflow-x:auto;max-width:1182px;margin:auto}
+nav a{flex:none;padding:12px 11px;text-decoration:none;font-weight:600;font-size:16px}
+nav a:hover{text-decoration:underline}
+:focus-visible{outline:3px solid var(--coral);outline-offset:3px}
+button{font:600 17px/1.3 "Source Sans 3",system-ui,sans-serif;min-height:48px;padding:10px 20px;border:2px solid currentColor;border-radius:26px;background:none;color:inherit;cursor:pointer}
+
+/* Giriş */
+#giris{background:linear-gradient(var(--sand),var(--sand2));padding-block:clamp(28px,4vw,56px) 0;overflow:hidden}
+#giris .in{display:grid;grid-template-columns:1fr 1.1fr;gap:20px;align-items:center}
+#giris svg{display:block;width:100%;height:auto;overflow:visible}
+.cta{display:inline-block;margin:26px 0 30px;background:#b93a16;color:#fff;text-decoration:none;font-weight:700;padding:13px 24px;border-radius:28px}
+.rip{fill:none;stroke:#fff;stroke-width:5;transform-box:fill-box;transform-origin:center;animation:rip 3s infinite ease-out}
+.rip+.rip{animation-delay:1s}.rip+.rip+.rip{animation-delay:2s}
+@keyframes rip{from{transform:scale(.25);opacity:1}to{transform:scale(1.25);opacity:0}}
+
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:34px;margin-top:32px}
+.three h3{margin-bottom:8px}
+
+/* Deri */
+#deri{background:#f7ddbb}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:40px;margin-top:30px;align-items:start}
+.two svg{width:100%;height:auto;display:block;border-radius:18px}
+.rec{list-style:none;margin:0;padding:0}
+.rec button{display:grid;grid-template-columns:40px 1fr;gap:14px;width:100%;text-align:left;border:0;border-radius:14px;padding:13px;font-weight:400}
+.rec button b{font-size:18px}
+.rec i{font-style:normal;display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--ink);color:#fff;font-weight:700}
+.rec [aria-pressed=true]{background:#fff}
+.rec [aria-pressed=true] i{background:#b93a16}
+.r{cursor:pointer}.r .halo{opacity:0}.r.on .halo{opacity:1}
+.note{margin-top:22px}
+
+/* Yolculuk */
+#yol{background:var(--sea);color:#fff}
+.modes{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+.modes [aria-pressed=true]{background:#fff;color:var(--sea2);border-color:#fff}
+#yol svg{background:var(--sea2)}
+#adim{list-style:none;margin:0;padding:0;counter-reset:a}
+#adim li{counter-increment:a;display:grid;grid-template-columns:36px 1fr;gap:12px;padding:11px 12px;border-radius:12px}
+#adim li::before{content:counter(a);width:32px;height:32px;border-radius:50%;display:grid;place-items:center;border:2px solid #fff;font-weight:700}
+#adim li.on{background:#fff;color:var(--sea2)}
+#adim li.on::before{background:#b93a16;color:#fff;border-color:#b93a16}
+#adim b{display:block}
+#tekrar{margin-top:14px}
+.lbl{font:600 17px "Source Sans 3",sans-serif;fill:#fff}
+
+/* Günlük yaşam */
+.ex{display:grid;grid-template-columns:minmax(0,300px) 1fr;gap:18px 40px;padding:30px 0;border-top:2px solid var(--sand2);align-items:center}
+.ex:first-of-type{border:0}
+.ex svg{width:100%;height:auto;display:block;background:var(--sand);border-radius:16px}
+.ex p{margin-top:8px}
+
+/* Refleks */
+#refleks{background:var(--sand)}
+#refleks .three>div{background:var(--shell);border-radius:16px;padding:22px}
+#oyun{background:#b93a16;color:#fff}
+#oyun .kutu{background:var(--shell);color:var(--ink);border-radius:20px;padding:clamp(20px,4vw,40px);margin-top:26px;min-height:320px}
+#soru{font:700 clamp(21px,3vw,28px)/1.35 Merriweather,Georgia,serif;margin:10px 0 22px;max-width:none}
+#cevap{margin-top:20px}#cevap:empty{display:none}
+#cevap b{display:block;font-size:20px;margin-bottom:4px}
+.dolu{background:var(--sea);border-color:var(--sea);color:#fff}
+
+/* Merak */
+#merak{background:var(--shell)}
+.big{font:900 clamp(34px,5vw,52px)/1.05 Merriweather,Georgia,serif;color:#b93a16;display:block;margin-bottom:10px}
+#bozukluk{background:var(--foam)}
+#bozukluk .uyari{margin-top:28px;font-weight:600}
+#deney{background:var(--sand)}
+ol.yap{padding-left:24px;margin:0}ol.yap li{margin-bottom:9px;padding-left:4px}
+details{background:var(--shell);border-radius:16px;padding:6px 22px;margin-top:20px}
+summary{cursor:pointer;font-weight:700;padding:14px 0;font-size:18px}
+details p{padding-bottom:18px}
+#kaynak{background:var(--ink);color:#fff}
+#kaynak ul{list-style:none;padding:0;margin:24px 0 0}
+#kaynak li{padding-left:2em;text-indent:-2em;margin-bottom:12px;overflow-wrap:anywhere;max-width:92ch}
+footer{margin-top:34px;padding-top:20px;border-top:1px solid #ffffff55;font-size:16px}
+@media(max-width:820px){
+ #giris .in,.two,.three,.ex{grid-template-columns:minmax(0,1fr)}
+ .three{gap:24px}.ex svg{max-width:340px}
+ #giris svg{max-width:520px;margin:auto}.cta{margin-bottom:6px}
+ .lbl{font-size:22px}#kesit text{font-size:22px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.rip{animation:none;opacity:.6}}
+</style>
+</head>
+<body>
+
+<header id="giris" class="band"><div class="in">
+ <div>
+  <h1>Dokunma: vücudumuz nasıl hisseder?</h1>
+  <p class="lead">Bir deniz kabuğuna dokunduğunda, derindeki minik algılayıcılar beynine haber yollar. Kabuğun pütürlü mü, pürüzsüz mü, soğuk mu olduğunu bu sayede anlarsın.</p>
+  <a class="cta" href="#yol">Dokunuşun yolculuğunu izle</a>
+ </div>
+ <svg viewBox="0 0 620 500" role="img" aria-label="Bir parmak ucu deniz kabuğuna dokunuyor">
+  <defs>
+   <linearGradient id="rib" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6a57f"/><stop offset="1" stop-color="#fbe3c8"/></linearGradient>
+   <linearGradient id="skin" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c98058"/><stop offset="1" stop-color="#9c5636"/></linearGradient>
+  </defs>
+  <ellipse cx="270" cy="470" rx="270" ry="40" fill="#a8702f" opacity=".45"/>
+  <g transform="translate(270 455) rotate(-6)">
+   <path d="M-70 8L-52-40 52-40 70 8Q0 34-70 8Z" fill="#e58f6b"/>
+   <path d="M0 0L-205.4 -43.7Q-230.0 -74.7 -202.2 -90.0Z" fill="url(#rib)"/><path d="M0 0L-211.5 -68.7Q-211.9 -90.0 -202.2 -90.0Z" fill="#b5533c" opacity=".28"/><path d="M0 0L-202.2 -90.0Q-219.5 -126.7 -186.7 -135.7Z" fill="url(#rib)"/><path d="M0 0L-201.9 -116.6Q-196.6 -137.7 -186.7 -135.7Z" fill="#b5533c" opacity=".28"/><path d="M0 0L-186.7 -135.7Q-195.5 -176.0 -159.5 -177.2Z" fill="url(#rib)"/><path d="M0 0L-179.8 -161.9Q-169.1 -181.3 -159.5 -177.2Z" fill="#b5533c" opacity=".28"/><path d="M0 0L-159.5 -177.2Q-159.0 -218.8 -122.0 -211.4Z" fill="url(#rib)"/><path d="M0 0L-146.2 -201.2Q-130.7 -217.6 -122.0 -211.4Z" fill="#b5533c" opacity=".28"/><path d="M0 0L-122.0 -211.4Q-112.2 -251.9 -76.6 -235.7Z" fill="url(#rib)"/><path d="M0 0L-103.1 -231.7Q-83.9 -243.7 -76.6 -235.7Z" fill="#b5533c" opacity=".28"/><path d="M0 0L-76.6 -235.7Q-58.0 -272.8 -26.1 -248.4Z" fill="url(#rib)"/><path d="M0 0L-53.3 -250.9Q-31.7 -257.8 -26.1 -248.4Z" fill="#b5533c" opacity=".28"/><path d="M0 0L-26.1 -248.4Q0.0 -280.0 26.1 -248.4Z" fill="url(#rib)"/><path d="M0 0L0.0 -257.5Q22.6 -258.8 26.1 -248.4Z" fill="#b5533c" opacity=".28"/><path d="M0 0L26.1 -248.4Q58.0 -272.8 76.6 -235.7Z" fill="url(#rib)"/><path d="M0 0L53.3 -250.9Q75.4 -246.5 76.6 -235.7Z" fill="#b5533c" opacity=".28"/><path d="M0 0L76.6 -235.7Q112.2 -251.9 122.0 -211.4Z" fill="url(#rib)"/><path d="M0 0L103.1 -231.7Q123.1 -222.0 122.0 -211.4Z" fill="#b5533c" opacity=".28"/><path d="M0 0L122.0 -211.4Q159.0 -218.8 159.5 -177.2Z" fill="url(#rib)"/><path d="M0 0L146.2 -201.2Q162.7 -187.1 159.5 -177.2Z" fill="#b5533c" opacity=".28"/><path d="M0 0L159.5 -177.2Q195.5 -176.0 186.7 -135.7Z" fill="url(#rib)"/><path d="M0 0L179.8 -161.9Q191.7 -144.5 186.7 -135.7Z" fill="#b5533c" opacity=".28"/><path d="M0 0L186.7 -135.7Q219.5 -126.7 202.2 -90.0Z" fill="url(#rib)"/><path d="M0 0L201.9 -116.6Q208.6 -97.3 202.2 -90.0Z" fill="#b5533c" opacity=".28"/><path d="M0 0L202.2 -90.0Q230.0 -74.7 205.4 -43.7Z" fill="url(#rib)"/><path d="M0 0L211.5 -68.7Q212.8 -49.1 205.4 -43.7Z" fill="#b5533c" opacity=".28"/><path d="M-86.3 -18.3L-86.4 -24.6L-86.0 -31.0L-85.0 -37.3L-83.5 -43.7L-81.5 -49.9L-78.9 -56.1L-75.8 -62.0L-72.1 -67.7L-68.0 -73.2L-63.4 -78.3L-58.4 -83.1L-53.0 -87.5L-47.2 -91.5L-41.1 -95.0L-34.7 -98.0L-28.1 -100.5L-21.2 -102.4L-14.2 -103.9L-7.1 -104.7L0.0 -105.0L7.1 -104.7L14.2 -103.9L21.2 -102.4L28.1 -100.5L34.7 -98.0L41.1 -95.0L47.2 -91.5L53.0 -87.5L58.4 -83.1L63.4 -78.3L68.0 -73.2L72.1 -67.7L75.8 -62.0L78.9 -56.1L81.5 -49.9L83.5 -43.7L85.0 -37.3L86.0 -31.0L86.4 -24.6L86.3 -18.3" fill="none" stroke="#fff3e2" stroke-width="7" opacity="0.35"/><path d="M-123.2 -26.2L-123.4 -35.2L-122.8 -44.2L-121.5 -53.3L-119.3 -62.4L-116.4 -71.3L-112.7 -80.1L-108.2 -88.6L-103.0 -96.8L-97.2 -104.6L-90.6 -111.9L-83.5 -118.7L-75.7 -125.0L-67.4 -130.7L-58.7 -135.7L-49.6 -140.0L-40.1 -143.5L-30.3 -146.4L-20.3 -148.4L-10.2 -149.6L0.0 -150.0L10.2 -149.6L20.3 -148.4L30.3 -146.4L40.1 -143.5L49.6 -140.0L58.7 -135.7L67.4 -130.7L75.7 -125.0L83.5 -118.7L90.6 -111.9L97.2 -104.6L103.0 -96.8L108.2 -88.6L112.7 -80.1L116.4 -71.3L119.3 -62.4L121.5 -53.3L122.8 -44.2L123.4 -35.2L123.2 -26.2" fill="none" stroke="#fff3e2" stroke-width="7" opacity="0.3"/><path d="M-156.1 -33.2L-156.3 -44.5L-155.6 -56.0L-153.9 -67.5L-151.1 -79.0L-147.4 -90.3L-142.7 -101.4L-137.1 -112.2L-130.5 -122.6L-123.1 -132.4L-114.8 -141.8L-105.7 -150.4L-95.9 -158.4L-85.4 -165.5L-74.4 -171.9L-62.8 -177.3L-50.8 -181.8L-38.4 -185.4L-25.7 -187.9L-12.9 -189.5L0.0 -190.0L12.9 -189.5L25.7 -187.9L38.4 -185.4L50.8 -181.8L62.8 -177.3L74.4 -171.9L85.4 -165.5L95.9 -158.4L105.7 -150.4L114.8 -141.8L123.1 -132.4L130.5 -122.6L137.1 -112.2L142.7 -101.4L147.4 -90.3L151.1 -79.0L153.9 -67.5L155.6 -56.0L156.3 -44.5L156.1 -33.2" fill="none" stroke="#fff3e2" stroke-width="7" opacity="0.28"/><path d="M-184.9 -39.3L-185.1 -52.7L-184.3 -66.3L-182.2 -80.0L-179.0 -93.6L-174.6 -107.0L-169.0 -120.1L-162.3 -132.9L-154.6 -145.2L-145.7 -156.8L-135.9 -167.9L-125.2 -178.1L-113.6 -187.5L-101.2 -196.0L-88.1 -203.5L-74.4 -210.0L-60.1 -215.3L-45.5 -219.5L-30.5 -222.6L-15.3 -224.4L0.0 -225.0L15.3 -224.4L30.5 -222.6L45.5 -219.5L60.1 -215.3L74.4 -210.0L88.1 -203.5L101.2 -196.0L113.6 -187.5L125.2 -178.1L135.9 -167.9L145.7 -156.8L154.6 -145.2L162.3 -132.9L169.0 -120.1L174.6 -107.0L179.0 -93.6L182.2 -80.0L184.3 -66.3L185.1 -52.7L184.9 -39.3" fill="none" stroke="#fff3e2" stroke-width="7" opacity="0.22"/>
+   <path d="M-34 4Q0-34 34 4Q0 22-34 4Z" fill="#c96a4a"/>
+  </g>
+  <g fill="#c58d4b"><circle cx="40" cy="486" r="5"/><circle cx="560" cy="470" r="6"/><circle cx="520" cy="492" r="4"/><circle cx="590" cy="495" r="4"/></g>
+  <g><circle class="rip" cx="352" cy="262" r="70"/><circle class="rip" cx="352" cy="262" r="70"/><circle class="rip" cx="352" cy="262" r="70"/></g>
+  <g transform="translate(352 262) rotate(-42)">
+   <path d="M0 0C-4-34 22-52 60-54C130-58 170-62 220-60C300-58 380-70 560-74L560 74C400 66 300 56 220 54C160 52 110 52 62 46C24 42 2 28 0 0Z" fill="url(#skin)"/>
+   <path d="M8 18C30 40 62 40 110 42C200 44 330 44 560 62L560 74C400 66 300 56 220 54C160 52 110 52 62 46C34 43 14 34 8 18Z" fill="#7d4029" opacity=".5"/>
+   <path d="M16-30C30-50 66-55 104-54C112-44 108-32 98-27C66-20 34-20 16-30Z" fill="#f3cdb4"/>
+   <path d="M196-58Q188-40 194-24M212-59Q204-38 210-20M228-59Q220-42 226-28" fill="none" stroke="#7d4029" stroke-width="4" stroke-linecap="round" opacity=".6"/>
+  </g>
+ </svg>
+</div></header>
+
+<nav aria-label="Bölümler"><div>
+ <a href="#nedir">Nedir?</a><a href="#deri">Derimiz</a><a href="#yol">Beyne yolculuk</a><a href="#gunluk">Günlük yaşam</a><a href="#refleks">Refleks</a><a href="#oyun">Oyun</a><a href="#merak">Merak</a><a href="#bozukluk">Bozukluk</a><a href="#deney">Deney</a><a href="#kaynak">Kaynaklar</a>
+</div></nav>
+
+<main>
+<section id="nedir" class="band"><div class="in">
+ <h2>Dokunma duyusu ne işe yarar?</h2>
+ <p class="lead">Dokunma, derimize değen şeyleri fark etmemizi sağlayan duyudur. Duyu organı derimizdir ve tüm vücudumuzu kaplar.</p>
+ <div class="three">
+  <div><h3>Tanırız</h3><p>Çantanın içine bakmadan anahtarını bulabilirsin. Parmakların şekli, sertliği ve dokuyu “okur”.</p></div>
+  <div><h3>Korunuruz</h3><p>Sıcak ya da sivri bir şeye değdiğinde acı seni uyarır ve elini hemen çekersin.</p></div>
+  <div><h3>Hareketi ayarlarız</h3><p>Bir yumurtayı kırmadan tutabilirsin. Çünkü parmakların, ne kadar sıktığını beynine sürekli bildirir.</p></div>
+ </div>
+</div></section>
+
+<section id="deri" class="band"><div class="in">
+ <h2>Derinin altında kimler çalışıyor?</h2>
+ <p class="lead">Derimizde farklı işlere bakan algılayıcılar vardır. Bilimde bunlara <b>reseptör</b> denir. Bir ekip gibi çalışırlar: biri kenarları, biri titreşimi, biri acıyı fark eder. Görmek istediğine dokun.</p>
+ <div class="two">
+  <svg id="kesit" viewBox="0 0 520 470" role="img" aria-label="Derinin kesiti: üstte ince üst deri, altında alt deri ve beş algılayıcı">
+   <rect width="520" height="470" fill="#fff8ec"/><rect y="90" width="520" height="380" fill="#e9a27c"/>
+   <path d="M0 330Q130 312 260 332T520 326V470H0Z" fill="#f5d27f"/>
+   <g fill="#fbe5a8"><circle cx="60" cy="420" r="30"/><circle cx="128" cy="392" r="26"/><circle cx="178" cy="436" r="28"/><circle cx="470" cy="420" r="32"/><circle cx="250" cy="396" r="25"/></g>
+   <path d="M0 40Q32 22 65 40T130 40 195 40 260 40 325 40 390 40 455 40 520 40V118Q488 146 455 118T390 118 325 118 260 118 195 118 130 118 65 118 0 118Z" fill="#c9764f"/>
+   <path d="M0 40Q32 22 65 40T130 40 195 40 260 40 325 40 390 40 455 40 520 40V62Q488 44 455 62T390 62 325 62 260 62 195 62 130 62 65 62 0 62Z" fill="#8f4a2e"/>
+   <g fill="none" stroke="#fff3b8" stroke-width="5" stroke-linecap="round">
+    <path d="M75 134V300Q75 360 20 366"/><path d="M185 172V320Q185 372 60 374"/><path d="M285 268Q240 350 90 380"/><path d="M385 372Q250 410 90 388"/><path d="M455 90V130M455 130L438 98M455 130L474 100M455 130V330Q430 400 90 396"/>
+   </g>
+   <g class="r" data-i="0"><circle class="halo" cx="75" cy="120" r="42" fill="#fff" fill-opacity=".55"/><g fill="#0f4a4c"><ellipse cx="54" cy="118" rx="11" ry="8"/><ellipse cx="76" cy="126" rx="11" ry="8"/><ellipse cx="98" cy="118" rx="11" ry="8"/></g></g>
+   <g class="r" data-i="1"><ellipse class="halo" cx="185" cy="150" rx="40" ry="48" fill="#fff" fill-opacity=".55"/><ellipse cx="185" cy="148" rx="19" ry="31" fill="#0f4a4c"/><path d="M170 134H200M167 146H203M168 158H202" stroke="#d8efe6" stroke-width="3"/></g>
+   <g class="r" data-i="2"><ellipse class="halo" cx="300" cy="252" rx="72" ry="38" fill="#fff" fill-opacity=".55"/><path d="M242 252Q300 214 358 252Q300 290 242 252Z" fill="#0f4a4c"/><path d="M254 252Q300 236 346 252M262 260Q300 252 338 260" stroke="#d8efe6" stroke-width="3" fill="none"/></g>
+   <g class="r" data-i="3"><ellipse class="halo" cx="385" cy="360" rx="66" ry="52" fill="#fff" fill-opacity=".55"/><ellipse cx="385" cy="360" rx="50" ry="36" fill="#0f4a4c"/><g fill="none" stroke="#d8efe6" stroke-width="3"><ellipse cx="385" cy="360" rx="39" ry="27"/><ellipse cx="385" cy="360" rx="27" ry="18"/><ellipse cx="385" cy="360" rx="14" ry="9"/></g></g>
+   <g class="r" data-i="4"><circle class="halo" cx="456" cy="112" r="38" fill="#fff" fill-opacity=".55"/><path d="M455 134V88M455 130L438 98M455 130L474 100" stroke="#b01e0c" stroke-width="7" stroke-linecap="round" fill="none"/></g>
+   <g font-family="Source Sans 3,sans-serif" font-weight="700" font-size="20" fill="#40210f" text-anchor="middle">
+    <g fill="#fff"><circle cx="120" cy="158" r="15"/><circle cx="226" cy="186" r="15"/><circle cx="374" cy="226" r="15"/><circle cx="446" cy="312" r="15"/><circle cx="496" cy="146" r="15"/></g>
+    <text x="120" y="165">1</text><text x="226" y="193">2</text><text x="374" y="233">3</text><text x="446" y="319">4</text><text x="496" y="153">5</text>
+   </g>
+   <g font-family="Source Sans 3,sans-serif" font-weight="600" font-size="18"><text x="250" y="96" fill="#fff">Üst deri</text><text x="96" y="256" fill="#40210f">Alt deri</text><text x="300" y="448" fill="#40210f">Yağ tabakası</text></g>
+  </svg>
+  <ul class="rec" id="liste">
+   <li><button type="button"><i>1</i><span><b>Merkel hücreleri</b><br>Kenarları, köşeleri ve sürekli basıncı fark eder. Bir düğmenin şeklini parmağınla anlamanı sağlar.</span></button></li>
+   <li><button type="button"><i>2</i><span><b>Meissner cisimcikleri</b><br>Deri üzerindeki hafif dokunuşu ve kaymayı yakalar. Bardak elinden kayarken ilk uyarıyı verenlerdendir.</span></button></li>
+   <li><button type="button"><i>3</i><span><b>Ruffini sonlanmaları</b><br>Derinin gerilmesine duyarlıdır. Bilim insanları bunların görevini hâlâ tartışıyor.</span></button></li>
+   <li><button type="button"><i>4</i><span><b>Pacini cisimcikleri</b><br>En derindekilerdendir. Hızlı titreşimi algılar, örneğin telefonun titremesini.</span></button></li>
+   <li><button type="button"><i>5</i><span><b>Serbest sinir uçları</b><br>Acıyı ve sıcaklığı haber verir. Seni tehlikeden koruyan alarm sistemidir.</span></button></li>
+  </ul>
+ </div>
+ <p class="note"><b>Dokunuş nasıl elektriğe dönüşür?</b> Algılayıcıların yüzeyinde minik kapılar bulunur. Deriye basıldığında yüzey gerilir ve kapılar açılır. İçeri giren elektrik yüklü tanecikler bir sinyal başlatır. Kapı ziline basmak gibi: parmak iter, zil elektrikle çalar. Hafif dokunmada bu kapıların en önemlisinin adı PIEZO2’dir.</p>
+ <p class="src note">Kaynaklar: Handler ve Ginty (2021); Henley (2021). Çizim ölçekli değildir.</p>
+</div></section>
+
+<section id="yol" class="band"><div class="in">
+ <h2>Bir dokunuş beyne nasıl ulaşır?</h2>
+ <p class="lead">Sinyal sinirlerde bir bayrak yarışı gibi elden ele geçer. Aşağıdan birini seç ve turuncu noktayı izle.</p>
+ <div class="modes" role="group" aria-label="Yolculuk seçimi">
+  <button type="button" id="m0" aria-pressed="true">Deniz kabuğuna dokun</button>
+  <button type="button" id="m1" aria-pressed="false">Sıcak tavaya değ</button>
+ </div>
+ <div class="two">
+  <svg viewBox="0 0 600 600" role="img" aria-label="Sinyalin elden omuriliğe ve beyne giden yolunu gösteren beden çizimi">
+   <path d="M352 236C352 262 330 276 290 288C236 302 214 330 196 376C176 424 128 470 96 500C74 520 60 544 74 556C92 568 118 556 138 540C190 500 238 450 262 408L268 600H534L540 408C548 450 556 520 560 600H600V380C596 320 566 300 512 288C472 276 450 262 450 236Z" fill="#2b7274"/>
+   <ellipse cx="401" cy="136" rx="98" ry="122" fill="#2b7274"/>
+   <path d="M401 52C350 46 318 84 320 124C320 158 350 176 386 172L392 214H410L416 172C452 176 482 158 482 124C484 84 452 46 401 52Z" fill="#f0b8a4"/>
+   <path d="M401 54V150M340 92Q360 82 366 104T392 108M334 128Q354 116 366 136T390 140M462 92Q442 82 436 104T410 108M468 128Q448 116 436 136T412 140" fill="none" stroke="#b9705c" stroke-width="4" stroke-linecap="round"/>
+   <path d="M436 60Q458 72 462 92" stroke="#0f4a4c" stroke-width="13" fill="none" stroke-linecap="round"/>
+   <circle cx="420" cy="140" r="11" fill="#0f4a4c"/>
+   <rect x="386" y="210" width="30" height="390" rx="13" fill="#f0b8a4"/>
+   <g id="kas"><path d="M212 378Q226 336 268 322Q276 350 246 388Q226 402 212 378Z" fill="#d86a58"/></g>
+   <g id="kabuk"><path d="M30 580Q34 540 78 540Q122 540 126 580Z" fill="#fbe3c8"/><path d="M78 580V541M78 580L52 546M78 580L104 546M78 580L36 560M78 580L120 560" stroke="#d98a62" stroke-width="3"/></g>
+   <g id="tava" style="display:none"><path d="M16 562H140L128 588H28Z" fill="#1b1512"/><path d="M138 566H200" stroke="#1b1512" stroke-width="11" stroke-linecap="round"/></g>
+   <path id="iz2" fill="none" stroke="#ffffff" stroke-opacity=".55" stroke-width="5" stroke-dasharray="3 10" stroke-linecap="round"/>
+   <path id="iz1" fill="none" stroke="#ffffff" stroke-opacity=".55" stroke-width="5" stroke-dasharray="3 10" stroke-linecap="round"/>
+   <circle id="n2" r="12" fill="#ff7a3d" stroke="#fff" stroke-width="4"/>
+   <circle id="n1" r="12" fill="#ff7a3d" stroke="#fff" stroke-width="4"/>
+   <g class="lbl"><text x="504" y="70">Dokunma</text><text x="504" y="90">bölgesi</text><text x="504" y="150">Talamus</text><text x="440" y="222">Beyin sapı</text><text x="428" y="470">Omurilik</text><text x="96" y="348" id="lkas">Kol kası</text><text x="52" y="506">El</text></g>
+   <g stroke="#fff" stroke-width="2"><path d="M466 78L500 74M432 141L500 146M414 200L436 214"/></g>
+  </svg>
+  <div><ol id="adim" aria-live="off"></ol><button type="button" id="tekrar">Yeniden oynat</button></div>
+ </div>
+ <p class="note">Beyin bu bilgiyi eski deneyimlerinle birleştirir ve “bu bir deniz kabuğu” dersin. Parmak ucu ve dudak gibi bölgeler beyinde daha geniş yer kaplar. Bu haritaya <b>duyusal homunculus</b> denir. Panodaki kocaman elli ve dudaklı figür tam olarak bunu anlatır.</p>
+ <p class="src note">Kaynaklar: Hedges (2022); Henley (2021). Gösterim yavaşlatılmıştır ve sadeleştirilmiştir. Gerçekte bu yolculuk saniyeden çok daha kısa sürer.</p>
+</div></section>
+
+<section id="gunluk" class="band"><div class="in">
+ <h2>Günlük yaşamda dokunma</h2>
+ <div class="ex">
+  <svg viewBox="0 0 300 180" role="img" aria-label="Parmak ucunda birbirine yakın iki nokta, kolda birbirinden uzak iki nokta"><g font-family="Source Sans 3,sans-serif" font-size="18" font-weight="600" fill="#40210f"><text x="24" y="42">Parmak ucu: 2-3 mm</text><text x="24" y="122">Kol: 35-40 mm</text></g><g fill="#b93a16"><circle cx="32" cy="66" r="6"/><circle cx="47" cy="66" r="6"/><circle cx="32" cy="146" r="6"/><circle cx="257" cy="146" r="6"/></g><path d="M44 146H245" stroke="#b93a16" stroke-width="2" stroke-dasharray="4 6"/></svg>
+  <div><h3>Kabuğun çizgilerini neden parmağımla hissederim de dirseğimle hissedemem?</h3><p>Parmak ucunda algılayıcılar çok sık dizilidir ve beyin bu bölgeye geniş yer ayırır. Yüksek çözünürlüklü bir fotoğraf gibi düşün. Parmak ucun, arasında 2-3 milimetre olan iki noktayı ayırt edebilir. Kolda bu mesafe yaklaşık 35-40 milimetredir.</p><p class="src">Henley (2021); Murray (t.y.)</p></div>
+ </div>
+ <div class="ex">
+  <svg viewBox="0 0 300 180" role="img" aria-label="Giyinince artan, sonra azalan sinyal"><path d="M24 140H280" stroke="#40210f" stroke-width="3"/><path d="M24 138H60L70 36Q84 118 130 128T276 134" fill="none" stroke="#b93a16" stroke-width="6" stroke-linejoin="round"/><g font-family="Source Sans 3,sans-serif" font-size="18" font-weight="600" fill="#40210f"><text x="84" y="44">Giyindin</text><text x="150" y="112">Unuttun</text><text x="24" y="164">Zaman</text></g></svg>
+  <div><h3>Üstümdeki kıyafeti neden bir süre sonra hissetmem?</h3><p>Bazı algılayıcılar yalnızca bir şey <b>değiştiğinde</b> haber verir. Tişörtü giyerken sinyal yollarlar, kumaş yerinde durunca büyük ölçüde susarlar. Beyin de değişmeyen bilgiye daha az dikkat eder. Buna <b>duyusal uyum</b> denir.</p><p class="src">Henley (2021)</p></div>
+ </div>
+ <div class="ex">
+  <svg viewBox="0 0 300 180" role="img" aria-label="Titreyen telefon"><rect x="118" y="26" width="64" height="126" rx="12" fill="#0f4a4c"/><rect x="125" y="38" width="50" height="98" rx="4" fill="#d8efe6"/><path d="M96 50Q80 90 96 130M72 38Q48 90 72 142M204 50Q220 90 204 130M228 38Q252 90 228 142" fill="none" stroke="#b93a16" stroke-width="6" stroke-linecap="round"/></svg>
+  <div><h3>Cebimdeki telefonun titrediğini kumaşın altından nasıl anlarım?</h3><p>Derindeki Pacini cisimcikleri hızlı titreşime çok duyarlıdır. Katman katman yapıları bir soğana benzer. Yavaş ve sürekli basıncı süzer, titreşimi geçirirler. Bu yüzden cebindeki telefon hafifçe titrese bile fark edersin.</p><p class="src">Handler ve Ginty (2021)</p></div>
+ </div>
+</div></section>
+
+<section id="refleks" class="band"><div class="in">
+ <h2>Bazen beyni beklemeyiz</h2>
+ <p class="lead"><b>Refleks</b>, düşünmeden verdiğimiz hızlı tepkidir. Sıcak tavadan elini çekerken karar vermezsin. Acıyı fark ettiğinde elin çoktan hareket etmeye başlamış olabilir.</p>
+ <div class="three">
+  <div><h3>Omurilik refleksleri</h3><p>Sıcaktan elini çekmek. Doktor diz kapağının hemen altına vurduğunda bacağının öne fırlaması.</p></div>
+  <div><h3>Beyin sapı refleksleri</h3><p>Gözüne bir şey değdiğinde göz kırpman. Beyin sapı, beyni omuriliğe bağlayan bölümdür.</p></div>
+  <div><h3>İstemli hareketler</h3><p>Bunlar refleks değildir. Bir taşı merak edip eline almak gibi, beynin karar verir ve planlar.</p></div>
+ </div>
+ <p class="src note">Kaynak: Hedges (2022)</p>
+</div></section>
+
+<section id="oyun" class="band"><div class="in">
+ <h2>Oyun: Refleks mi, istemli mi?</h2>
+ <p class="lead">Altı durum göreceksin. Tahmin et, sonra bilimsel açıklamasını oku.</p>
+ <div class="kutu">
+  <p id="sayac"></p>
+  <p id="soru"></p>
+  <div class="modes" id="sec"><button type="button" id="b0">Refleks</button><button type="button" id="b1">İstemli hareket</button></div>
+  <div id="cevap" role="status"></div>
+  <button type="button" id="ileri" class="dolu" style="margin-top:18px" hidden>Sıradaki</button>
+ </div>
+</div></section>
+
+<section id="merak" class="band"><div class="in">
+ <h2>Bunları biliyor muydun?</h2>
+ <div class="three">
+  <div><span class="big">13 nanometre</span><h3>Parmağın çok küçük izleri yakalar</h3><p>Bir deneyde insanlar, parmaklarını kaydırarak yalnızca 13 nanometre yüksekliğindeki kırışıkları düz yüzeyden ayırt etti. Bu, bir saç telinin kalınlığından binlerce kat küçüktür.</p><p class="src">Skedung ve ark. (2013)</p></div>
+  <div><span class="big">Gıdıklanma</span><h3>Kendini neden gıdıklayamazsın?</h3><p>Beynin, kendi hareketinin nasıl hissettireceğini önceden tahmin eder ve o hissi kısar. Bu tahminde beyincik görev alır. Başkasının dokunuşu ise sürprizdir.</p><p class="src">Blakemore ve ark. (1998)</p></div>
+  <div><span class="big">Tek bir gen</span><h3>Gözleri kapalıyken yürümek neden zorlaşır?</h3><p>PIEZO2 geni çalışmayan iki kişi titreşimi hissedemedi. Gözleri bağlanınca yürürken sendelediler. Demek ki bedenimizin nerede olduğunu da bu “kapılar” sayesinde biliriz.</p><p class="src">Chesler ve ark. (2016)</p></div>
+ </div>
+</div></section>
+
+<section id="bozukluk" class="band"><div class="in">
+ <h2>Dokunma azalırsa ne olur? Periferik nöropati</h2>
+ <div class="three">
+  <div><h3>Nedir?</h3><p>Beyin ve omurilik dışındaki sinirlerin zarar görmesidir. En sık nedenlerinden biri şeker hastalığıdır (diyabet).</p></div>
+  <div><h3>Sistemin neresi etkilenir?</h3><p>Deri ile omurilik arasındaki “kablolar”. Algılayıcı dokunuşu yakalasa bile haber yolda zayıflar veya kaybolur. Çoğunlukla en uzun sinirlerden, yani ayaklardan başlar.</p></div>
+  <div><h3>Günlük yaşam nasıl değişir?</h3><p>Eller ve ayaklar uyuşur, karıncalanır. Düğme iliklemek ve karanlıkta dengede durmak zorlaşır. Kişi sıcağı veya bir yarayı fark etmeyebilir.</p></div>
+ </div>
+ <p class="uyari">Bu sayfa bilgi içindir, tanı koymaz. Geçmeyen uyuşma veya karıncalanma varsa bir hekime başvur.</p>
+ <p class="src note">Kaynak: National Institute of Neurological Disorders and Stroke (2026)</p>
+</div></section>
+
+<section id="deney" class="band"><div class="in">
+ <h2>Evde dene: Bir nokta mı, iki nokta mı?</h2>
+ <p class="lead">Bir arkadaşın ve iki pamuklu çubuk yeterli. Süre: yaklaşık 5 dakika. Sivri uçlu eşya kullanma ve hafifçe dokun.</p>
+ <div class="two">
+  <ol class="yap">
+   <li>Arkadaşın gözlerini kapatsın.</li>
+   <li>İki çubuğu yan yana tut, uçlarının arası yarım santim kadar olsun.</li>
+   <li>Parmak ucuna aynı anda hafifçe değdir ve sor: “Bir mi, iki mi?”</li>
+   <li>Aynısını kolunun iç yüzünde yap.</li>
+   <li>Kolda “iki” diyene kadar çubukların arasını yavaş yavaş aç.</li>
+   <li>Şaşırtmak için arada tek çubukla dokun.</li>
+  </ol>
+  <div>
+   <p><b>Tahminin ne?</b> Hangi bölge iki noktayı daha kolay ayırt edecek? Önce dene, sonra aç.</p>
+   <details><summary>Ne oldu? Bilimsel açıklama</summary><p>Büyük olasılıkla parmak ucu “iki”, kol ise “bir” dedi. Parmak ucunda her algılayıcı çok küçük bir alana bakar ve algılayıcılar sıktır. Beyin iki ayrı haber alır. Kolda her biri daha geniş bir alana bakar, iki dokunuş aynı alana düşer ve tek nokta gibi hissedilir. Bilimde buna <b>iki nokta ayrımı</b> denir.</p></details>
+  </div>
+ </div>
+ <p class="src note">Kaynaklar: Henley (2021); Mancini ve ark. (2014); Murray (t.y.)</p>
+</div></section>
+</main>
+
+<section id="kaynak" class="band"><div class="in">
+ <h2>Kaynakça</h2>
+ <ul>
+  <li>Blakemore, S.-J., Wolpert, D. M., &amp; Frith, C. D. (1998). Central cancellation of self-produced tickle sensation. <i>Nature Neuroscience, 1</i>(7), 635–640. <a href="https://doi.org/10.1038/2870">https://doi.org/10.1038/2870</a></li>
+  <li>Chesler, A. T., Szczot, M., Bharucha-Goebel, D., Čeko, M., Donkervoort, S., Laubacher, C., Hayes, L. H., Alter, K., Zampieri, C., Stanley, C., Innes, A. M., Mah, J. K., Grosmann, C. M., Bradley, N., Nguyen, D., Foley, A. R., Le Pichon, C. E., &amp; Bönnemann, C. G. (2016). The role of PIEZO2 in human mechanosensation. <i>New England Journal of Medicine, 375</i>(14), 1355–1364. <a href="https://doi.org/10.1056/NEJMoa1602812">https://doi.org/10.1056/NEJMoa1602812</a></li>
+  <li>Handler, A., &amp; Ginty, D. D. (2021). The mechanosensory neurons of touch and their mechanisms of activation. <i>Nature Reviews Neuroscience, 22</i>(9), 521–537. <a href="https://doi.org/10.1038/s41583-021-00489-x">https://doi.org/10.1038/s41583-021-00489-x</a></li>
+  <li>Hedges, V. (2022). <i>Introduction to neuroscience</i>. Michigan State University Libraries. <a href="https://openbooks.lib.msu.edu/introneuroscience1/">https://openbooks.lib.msu.edu/introneuroscience1/</a></li>
+  <li>Henley, C. (2021). <i>Foundations of neuroscience</i>. Michigan State University Libraries. <a href="https://openbooks.lib.msu.edu/neuroscience/">https://openbooks.lib.msu.edu/neuroscience/</a></li>
+  <li>Mancini, F., Bauleo, A., Cole, J., Lui, F., Porro, C. A., Haggard, P., &amp; Iannetti, G. D. (2014). Whole-body mapping of spatial acuity for pain and touch. <i>Annals of Neurology, 75</i>(6), 917–924. <a href="https://doi.org/10.1002/ana.24179">https://doi.org/10.1002/ana.24179</a></li>
+  <li>Murray, M. A. (t.y.). <i>Our sense of touch: Two-point discrimination</i>. Neuroscience for Kids, University of Washington. <a href="https://faculty.washington.edu/chudler/twopt.html">https://faculty.washington.edu/chudler/twopt.html</a></li>
+  <li>National Institute of Neurological Disorders and Stroke. (2026, 13 Mart). <i>Peripheral neuropathy</i>. <a href="https://www.ninds.nih.gov/health-information/disorders/peripheral-neuropathy">https://www.ninds.nih.gov/health-information/disorders/peripheral-neuropathy</a></li>
+  <li>Skedung, L., Arvidsson, M., Chung, J. Y., Stafford, C. M., Berglund, B., &amp; Rutland, M. W. (2013). Feeling small: Exploring the tactile perception limits. <i>Scientific Reports, 3</i>, Makale 2617. <a href="https://doi.org/10.1038/srep02617">https://doi.org/10.1038/srep02617</a></li>
+ </ul>
+ <footer><p>Duyular Bahçesi, PSKO309 Fizyolojik Psikoloji öğrenci projesi, Güz 2026.</p><p>Hazırlayanlar: Deniz Umut Özdemir, Emine Elif Bulut, Yağmur Çetinkaya, Selina Yılmaz, Furkan Demiray</p><p>Bu sayfadaki tüm çizimler ve animasyonlar bu site için yapay zekâ desteğiyle hazırlanmıştır. Başka kaynaktan görsel alınmamıştır.</p></footer>
+</div></section>
+
+<script>
+{
+const $=i=>document.getElementById(i);
+const az=matchMedia('(prefers-reduced-motion:reduce)').matches;
+
+// Derideki algılayıcılar
+const rb=[...$('liste').querySelectorAll('button')], rs=[...document.querySelectorAll('.r')];
+const sec=i=>{rb.forEach((b,k)=>b.setAttribute('aria-pressed',k===i));rs.forEach((g,k)=>g.classList.toggle('on',k===i))};
+rb.forEach((b,i)=>b.addEventListener('click',()=>sec(i)));
+rs.forEach((g,i)=>g.addEventListener('click',()=>sec(i)));
+sec(0);
+
+// Sinyalin yolculuğu. t: adımın yandığı an (0-1)
+const el='M84 536C120 508 176 462 200 420C226 366 250 322 300 306C340 294 372 300 392 318';
+const M=[
+ {a:el+'L392 208C392 196 418 190 418 176L420 140C424 112 440 96 452 78',b:'',s:[
+  [0,'Algılama','Parmak ucundaki algılayıcılar kabuğu fark eder ve elektrik sinyali başlatır.'],
+  [.12,'Sinir yolu','Sinyal, duyu siniri boyunca koldan omuriliğe ilerler.'],
+  [.62,'Omurilik ve beyin sapı','Sinyal omurilikte yukarı çıkar. Beyin sapında karşı tarafa geçer. Sağ elini beyninin sol yarısı hisseder.'],
+  [.8,'Talamus','Beynin ortasındaki bu durak, gelen haberi doğru adrese yönlendirir.'],
+  [.93,'Dokunma bölgesi','Beynin duyusal korteks denen bölgesi haberi işler: nerede, ne kadar sert, nasıl bir doku?']]},
+ {a:el+'L402 326C380 326 340 318 304 324C276 330 254 342 240 358',b:'M402 326L410 312V200L420 140C424 112 440 96 452 78',s:[
+  [0,'Alarm','Serbest sinir uçları sıcağı ve acıyı fark eder.'],
+  [.12,'Sinir yolu','Haber, duyu siniriyle omuriliğe koşar.'],
+  [.62,'Omurilik karar verir','Aradaki küçük bir sinir hücresi, beyni beklemeden kasa “çek!” komutunu iletir.'],
+  [.8,'Kas kasılır','Hareket siniri komutu kol kasına ulaştırır ve elin geri çekilir. Bu yola refleks yayı denir.'],
+  [1.15,'Beyin de öğrenir','Aynı haber beyne de çıkar. “Ah, yandım!” dediğinde elin çoktan hareket etmeye başlamış olabilir.']]}];
+let m=0,raf=0;
+const nokta=(n,p,t)=>{const q=p.getPointAtLength(p.getTotalLength()*Math.min(1,Math.max(0,t)));n.setAttribute('cx',q.x);n.setAttribute('cy',q.y)};
+const kare=t=>{
+ nokta($('n1'),$('iz1'),t);
+ const iki=m===1&&t>.66;$('n2').style.display=iki?'':'none';
+ if(iki)nokta($('n2'),$('iz2'),(t-.66)/.7);
+ $('kas').style.transform=m===1&&t>.98?'scale(1.12)':'';
+ let k=0;M[m].s.forEach((s,i)=>{if(t>=s[0])k=i});
+ [...$('adim').children].forEach((l,i)=>l.classList.toggle('on',i===k));
+};
+const oyna=()=>{
+ cancelAnimationFrame(raf);const son=m?1.4:1.05;
+ if(az){kare(son);return}
+ let t0=0;const f=z=>{t0=t0||z;const t=(z-t0)/9000;kare(Math.min(t,son));if(t<son)raf=requestAnimationFrame(f)};
+ raf=requestAnimationFrame(f);
+};
+const mod=i=>{
+ m=i;$('m0').setAttribute('aria-pressed',!i);$('m1').setAttribute('aria-pressed',!!i);
+ $('iz1').setAttribute('d',M[i].a);$('iz2').setAttribute('d',M[i].b);
+ $('tava').style.display=i?'':'none';$('kabuk').style.display=i?'none':'';
+ $('kas').style.opacity=i?1:0;$('lkas').style.opacity=i?1:0;
+ $('adim').innerHTML=M[i].s.map(s=>`<li><span><b>${s[1]}</b>${s[2]}</span></li>`).join('');
+ oyna();
+};
+$('kas').style.transformBox='fill-box';$('kas').style.transformOrigin='center';
+$('m0').addEventListener('click',()=>mod(0));$('m1').addEventListener('click',()=>mod(1));$('tekrar').addEventListener('click',oyna);
+mod(0);
+// Bölüm ekrana gelince animasyonu baştan başlat
+let goruldu=false;
+const io=new IntersectionObserver(e=>{if(e[0].isIntersecting&&!goruldu){goruldu=true;oyna()}},{threshold:.2});io.observe($('iz1').ownerSVGElement);
+
+// Oyun. d: 0 refleks, 1 istemli
+const S=[
+ ['Elin sıcak tavaya değdi ve bir anda geri çektin.',0,'Çekme komutu omurilikten gelir. Beynin acıyı fark ederken kasların çoktan harekete geçmiş olabilir.'],
+ ['Çantanın içinde, bakmadan anahtarını arıyorsun.',1,'Aramaya beynin karar verir. Parmaklarından gelen bilgiyle hareketini sürekli ayarlar.'],
+ ['Gözüne bir kirpik değdi ve gözünü kırptın.',0,'Bu refleks beyin sapında düzenlenir. Gözü zarar görmekten korur.'],
+ ['Doktor diz kapağının altına hafifçe vurdu, bacağın öne fırladı.',0,'Vuruş kası aniden gerer. Omurilik, kasa hemen kasılma komutu yollar. Buna gerilme refleksi denir.'],
+ ['Gözlerin kapalı. Arkadaşın eline dokununca elini kaldırıyorsun.',1,'Şaşırtıcı ama bu bir refleks değildir. Dokunuşu hisseder, kuralı hatırlar ve elini kaldırmaya karar verirsin.'],
+ ['Kumsalda pürüzlü bir taş hissettin ve onu incelemek için eline aldın.',1,'Taşı almaya merak edip karar verdin. Hareketi beynin planladı.']];
+let n=0,puan=0;
+const goster=()=>{
+ $('sayac').textContent=`Durum ${n+1} / ${S.length}`;$('soru').textContent=S[n][0];$('cevap').innerHTML='';
+ $('sec').style.display='';$('ileri').hidden=true;
+};
+const cevapla=d=>{
+ const ok=d===S[n][1];if(ok)puan++;
+ $('sec').style.display='none';
+ $('cevap').innerHTML=`<b>${ok?'Doğru!':'Bu kez olmadı.'} ${S[n][1]?'İstemli hareket.':'Refleks.'}</b><p>${S[n][2]}</p>`;
+ $('ileri').textContent=n<S.length-1?'Sıradaki':'Sonucu gör';$('ileri').hidden=false;$('ileri').focus({preventScroll:true});
+};
+$('b0').addEventListener('click',()=>cevapla(0));$('b1').addEventListener('click',()=>cevapla(1));
+$('ileri').addEventListener('click',()=>{
+ n++;
+ if(n<S.length)return goster();
+ if(n===S.length){
+  $('sayac').textContent='Oyun bitti';$('soru').textContent=`${S.length} durumdan ${puan} tanesini bildin.`;
+  $('cevap').innerHTML='<p>Aklında kalsın: Refleks hızlı ve otomatiktir. İstemli harekette ise beynin karar verir. İkisinde de sinir sistemin çalışır.</p>';
+  $('ileri').textContent='Yeniden oyna';return;
+ }
+ n=0;puan=0;goster();
+});
+goster();
+}
+</script>
+</body>
+</html>
